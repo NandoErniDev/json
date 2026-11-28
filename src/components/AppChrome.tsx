@@ -236,7 +236,9 @@ export function StatusBar({ stats, valid, pending, elapsedMs }: StatusBarProps) 
         <span className={`status-dot ${valid ? 'is-good' : 'is-bad'}`} aria-hidden="true" />
         <span>{valid ? 'Valid JSON' : 'Invalid JSON'}</span>
         <span className="status-sep" aria-hidden="true" />
-        <span>{formatNumber(stats.lines)} lines</span>
+        <span>
+          {formatNumber(stats.lines)} {stats.lines === 1 ? 'line' : 'lines'}
+        </span>
         <span>{formatBytes(stats.bytes)}</span>
         <span>{formatNumber(stats.nodes)} values</span>
         <span className="status-depth">depth {stats.depth}</span>
