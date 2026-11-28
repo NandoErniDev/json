@@ -1,0 +1,28 @@
+/*
+ * Phone refinements, loaded after workspace.css.
+ *
+ * The workspace stylesheet collapses every button to a 30px icon target on
+ * narrow screens, which also squashed text buttons such as "Jump to error".
+ * Only the toolbar row is icon-only; text actions keep their natural width.
+ */
+@media (max-width: 520px) {
+  .toolbar-actions .button {
+    width: 32px;
+    padding: 0;
+  }
+
+  .toolbar-actions .button-primary {
+    width: auto;
+    padding: 0 10px;
+  }
+
+  .error-banner .button {
+    width: auto;
+    padding: 0 10px;
+  }
+
+  .statusbar {
+    font-size: 11px;
+    gap: 2px 12px;
+  }
+}
