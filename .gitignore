@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# build output
+dist/
+dist-ssr/
+build/
+.next/
+out/
+*.local
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+.cf-token
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# local artefacts (screenshots used during development)
+artifacts/
+
+# tooling caches
+.cache/
+.temp/
+coverage/
+.turbo/
+.vercel
