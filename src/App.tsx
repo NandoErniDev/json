@@ -4,7 +4,7 @@ import type { CodeEditorHandle } from './components/CodeEditor';
 import { InputPanel } from './components/InputPanel';
 import { OutputPanel, type OutputMode, type Panel } from './components/OutputPanel';
 import { ShortcutsDialog } from './components/ShortcutsDialog';
-import type { IndentStyle } from './core/json';
+import type { IndentStyle, JsonError } from './core/json';
 import { searchTree } from './core/tree';
 import { toTypeScript } from './core/typescript';
 import { useJsonProcessor } from './hooks/useJsonProcessor';
@@ -58,7 +58,7 @@ export default function App() {
   const searchRef = useRef<HTMLInputElement | null>(null);
   const toastTimer = useRef<number | null>(null);
 
-  const error = result.valid ? null : result.error;
+  const error: JsonError | null = result.valid ? null : (result.error ?? null);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
