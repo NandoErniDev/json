@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON — Format, validate, explore.</title>
+    <meta
+      name="description"
+      content="A fast JSON workspace: format, minify and validate JSON with exact error locations, explore it as a tree, search inside it and generate TypeScript interfaces. Everything runs locally in your browser."
+    />
+    <meta name="application-name" content="JSON" />
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0e" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('json-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <meta property="og:title" content="JSON — Format, validate, explore." />
+    <meta
+      property="og:description"
+      content="Format, minify, validate and explore JSON in the browser. Exact error locations, tree view, search and TypeScript interface generation."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://json.naerdev.ch" />
+    <meta property="og:site_name" content="JSON" />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
